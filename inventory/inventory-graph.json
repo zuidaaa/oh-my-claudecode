@@ -5,15 +5,15 @@
   "provenance": {
     "base": "05c800f40d1ad53b42a78609d2667ef4f726808b",
     "planningHead": "0a91273e61dbbd47eb0af4c02844409251e08398",
-    "head": "e65171c18607f4322d49aa3e77e5d9db00f110e3",
-    "sourceSha256": "09d4438609fc931f20d061438eafe7b720d3d6b7958e15b391db73b1b6d4cbfb",
+    "head": "218844705756dee7a8188a26cd3a63f098478477",
+    "sourceSha256": "1e22830e4f05f37640053319ffd86a0846dbd6a82ea45775b482f5d6251bb38f",
     "generatedAt": null,
     "generator": "scripts/generate-inventory-graph.mjs"
   },
   "base": "05c800f40d1ad53b42a78609d2667ef4f726808b",
   "planningHead": "0a91273e61dbbd47eb0af4c02844409251e08398",
-  "head": "e65171c18607f4322d49aa3e77e5d9db00f110e3",
-  "sourceSha256": "09d4438609fc931f20d061438eafe7b720d3d6b7958e15b391db73b1b6d4cbfb",
+  "head": "218844705756dee7a8188a26cd3a63f098478477",
+  "sourceSha256": "1e22830e4f05f37640053319ffd86a0846dbd6a82ea45775b482f5d6251bb38f",
   "counts": {
     "public": {
       "skills": 48,
@@ -89736,5 +89736,5 @@
     }
   },
   "inventorySha256": "488f7c7e5157d3140da616f61731c5cbacbb8f2588680330adf1eabcfe21d408",
-  "manifestSha256": "a7dbd47c31ee5a229078002e134f93dfa58315eabf497dde54429b3ff86e33a3"
+  "manifestSha256": "44930030e02c6d861abeeb8f8758c2eb4dcfce3abb62c26e08824f39be2fa3f8"
 }
