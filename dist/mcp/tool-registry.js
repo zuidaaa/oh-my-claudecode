@@ -52,26 +52,26 @@ export function getEnabledTools(envValue) {
 // ---------------------------------------------------------------------------
 function zodTypeToJsonSchema(zodType) {
     const result = {};
-    if (!zodType || !zodType._def) {
+    if (!zodType || !zodType._zod) {
         return { type: 'string' };
     }
     // `.optional()` / `.default()` are usually applied before `.describe()`, so the
     // description lives on the wrapper. Carry it onto the unwrapped schema instead
     // of dropping the parameter documentation MCP clients render.
     if (zodType instanceof z.ZodOptional) {
-        const inner = zodTypeToJsonSchema(zodType._def.innerType);
-        if (zodType._def?.description)
-            inner.description = zodType._def.description;
+        const inner = zodTypeToJsonSchema(zodType.unwrap());
+        if (zodType.description)
+            inner.description = zodType.description;
         return inner;
     }
     if (zodType instanceof z.ZodDefault) {
-        const inner = zodTypeToJsonSchema(zodType._def.innerType);
-        inner.default = zodType._def.defaultValue();
-        if (zodType._def?.description)
-            inner.description = zodType._def.description;
+        const inner = zodTypeToJsonSchema(zodType.unwrap());
+        inner.default = zodType._zod.def.defaultValue;
+        if (zodType.description)
+            inner.description = zodType.description;
         return inner;
     }
-    const description = zodType._def?.description;
+    const description = zodType.description;
     if (description) {
         result.description = description;
     }
@@ -79,28 +79,26 @@ function zodTypeToJsonSchema(zodType) {
         result.type = 'string';
     }
     else if (zodType instanceof z.ZodNumber) {
-        result.type = zodType._def?.checks?.some((c) => c.kind === 'int')
-            ? 'integer'
-            : 'number';
+        result.type = zodType.isInt ? 'integer' : 'number';
     }
     else if (zodType instanceof z.ZodBoolean) {
         result.type = 'boolean';
     }
     else if (zodType instanceof z.ZodArray) {
         result.type = 'array';
-        result.items = zodType._def?.type ? zodTypeToJsonSchema(zodType._def.type) : { type: 'string' };
+        result.items = zodType.element ? zodTypeToJsonSchema(zodType.element) : { type: 'string' };
     }
     else if (zodType instanceof z.ZodEnum) {
         result.type = 'string';
-        result.enum = zodType._def?.values;
+        result.enum = zodType.options;
     }
     else if (zodType instanceof z.ZodObject) {
         return zodToJsonSchema(zodType.shape);
     }
     else if (zodType instanceof z.ZodRecord) {
         result.type = 'object';
-        if (zodType._def?.valueType) {
-            result.additionalProperties = zodTypeToJsonSchema(zodType._def.valueType);
+        if (zodType.valueType) {
+            result.additionalProperties = zodTypeToJsonSchema(zodType.valueType);
         }
     }
     else {

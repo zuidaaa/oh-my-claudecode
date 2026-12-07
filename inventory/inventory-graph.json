@@ -5,15 +5,15 @@
   "provenance": {
     "base": "05c800f40d1ad53b42a78609d2667ef4f726808b",
     "planningHead": "0a91273e61dbbd47eb0af4c02844409251e08398",
-    "head": "9e2dda5c5fd1b4eefa0c84b2eec04eec7ee268ef",
-    "sourceSha256": "49e580852f4f872b6028315acfe32ab84922ff9e5d04a5a312dba56d3c4b5b82",
+    "head": "e65171c18607f4322d49aa3e77e5d9db00f110e3",
+    "sourceSha256": "09d4438609fc931f20d061438eafe7b720d3d6b7958e15b391db73b1b6d4cbfb",
     "generatedAt": null,
     "generator": "scripts/generate-inventory-graph.mjs"
   },
   "base": "05c800f40d1ad53b42a78609d2667ef4f726808b",
   "planningHead": "0a91273e61dbbd47eb0af4c02844409251e08398",
-  "head": "9e2dda5c5fd1b4eefa0c84b2eec04eec7ee268ef",
-  "sourceSha256": "49e580852f4f872b6028315acfe32ab84922ff9e5d04a5a312dba56d3c4b5b82",
+  "head": "e65171c18607f4322d49aa3e77e5d9db00f110e3",
+  "sourceSha256": "09d4438609fc931f20d061438eafe7b720d3d6b7958e15b391db73b1b6d4cbfb",
   "counts": {
     "public": {
       "skills": 48,
@@ -37164,6 +37164,11 @@
         "id": "external:@modelcontextprotocol/sdk/server/index.js",
         "kind": "external",
         "path": "@modelcontextprotocol/sdk/server/index.js"
+      },
+      {
+        "id": "external:@modelcontextprotocol/sdk/server/mcp.js",
+        "kind": "external",
+        "path": "@modelcontextprotocol/sdk/server/mcp.js"
       },
       {
         "id": "external:@modelcontextprotocol/sdk/server/stdio.js",
@@ -75749,8 +75754,13 @@
       },
       {
         "from": "src/mcp/omc-tools-server.ts",
-        "to": "external:@anthropic-ai/claude-agent-sdk",
+        "to": "external:@modelcontextprotocol/sdk/server/mcp.js",
         "kind": "imports"
+      },
+      {
+        "from": "src/mcp/omc-tools-server.ts",
+        "to": "external:zod",
+        "kind": "type-imports"
       },
       {
         "from": "src/mcp/omc-tools-server.ts",
@@ -89719,12 +89729,12 @@
       }
     ],
     "stats": {
-      "nodeCount": 7880,
-      "edgeCount": 8618,
+      "nodeCount": 7881,
+      "edgeCount": 8619,
       "importEdgeCount": 7179,
       "registerEdgeCount": 69
     }
   },
   "inventorySha256": "488f7c7e5157d3140da616f61731c5cbacbb8f2588680330adf1eabcfe21d408",
-  "manifestSha256": "132c2bb5eadd6f6590657d542bbb1c7c36490d642ce618d9c898aebe916616bc"
+  "manifestSha256": "a7dbd47c31ee5a229078002e134f93dfa58315eabf497dde54429b3ff86e33a3"
 }

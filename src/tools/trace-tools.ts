@@ -221,7 +221,7 @@ function buildExecutionFlow(events: ReplayEvent[]): string[] {
 
 export const traceTimelineTool: ToolDefinition<{
   sessionId: z.ZodOptional<z.ZodString>;
-  filter: z.ZodOptional<z.ZodEnum<['all', 'hooks', 'skills', 'agents', 'keywords', 'tools', 'modes']>>;
+  filter: z.ZodOptional<z.ZodEnum<{ all: 'all'; hooks: 'hooks'; skills: 'skills'; agents: 'agents'; keywords: 'keywords'; tools: 'tools'; modes: 'modes'; }>>;
   last: z.ZodOptional<z.ZodNumber>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {

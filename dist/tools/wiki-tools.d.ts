@@ -11,15 +11,23 @@ export declare const wikiIngestTool: ToolDefinition<{
     title: z.ZodString;
     content: z.ZodString;
     tags: z.ZodArray<z.ZodString>;
-    category: z.ZodEnum<typeof WIKI_CATEGORIES>;
+    category: z.ZodEnum<{
+        [K in (typeof WIKI_CATEGORIES)[number]]: K;
+    }>;
     sources: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    confidence: z.ZodOptional<z.ZodEnum<['high', 'medium', 'low']>>;
+    confidence: z.ZodOptional<z.ZodEnum<{
+        high: 'high';
+        medium: 'medium';
+        low: 'low';
+    }>>;
     workingDirectory: z.ZodOptional<z.ZodString>;
 }>;
 export declare const wikiQueryTool: ToolDefinition<{
     query: z.ZodString;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    category: z.ZodOptional<z.ZodEnum<typeof WIKI_CATEGORIES>>;
+    category: z.ZodOptional<z.ZodEnum<{
+        [K in (typeof WIKI_CATEGORIES)[number]]: K;
+    }>>;
     limit: z.ZodOptional<z.ZodNumber>;
     workingDirectory: z.ZodOptional<z.ZodString>;
 }>;
@@ -30,7 +38,9 @@ export declare const wikiAddTool: ToolDefinition<{
     title: z.ZodString;
     content: z.ZodString;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    category: z.ZodOptional<z.ZodEnum<typeof WIKI_CATEGORIES>>;
+    category: z.ZodOptional<z.ZodEnum<{
+        [K in (typeof WIKI_CATEGORIES)[number]]: K;
+    }>>;
     workingDirectory: z.ZodOptional<z.ZodString>;
 }>;
 export declare const wikiListTool: ToolDefinition<{
@@ -48,14 +58,18 @@ export declare const wikiTools: (ToolDefinition<{
     title: z.ZodString;
     content: z.ZodString;
     tags: z.ZodArray<z.ZodString>;
-    category: z.ZodEnum<typeof WIKI_CATEGORIES>;
+    category: z.ZodEnum<{ [K in (typeof WIKI_CATEGORIES)[number]]: K; }>;
     sources: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    confidence: z.ZodOptional<z.ZodEnum<["high", "medium", "low"]>>;
+    confidence: z.ZodOptional<z.ZodEnum<{
+        high: "high";
+        medium: "medium";
+        low: "low";
+    }>>;
     workingDirectory: z.ZodOptional<z.ZodString>;
 }> | ToolDefinition<{
     query: z.ZodString;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    category: z.ZodOptional<z.ZodEnum<typeof WIKI_CATEGORIES>>;
+    category: z.ZodOptional<z.ZodEnum<{ [K in (typeof WIKI_CATEGORIES)[number]]: K; }>>;
     limit: z.ZodOptional<z.ZodNumber>;
     workingDirectory: z.ZodOptional<z.ZodString>;
 }> | ToolDefinition<{
@@ -64,7 +78,7 @@ export declare const wikiTools: (ToolDefinition<{
     title: z.ZodString;
     content: z.ZodString;
     tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    category: z.ZodOptional<z.ZodEnum<typeof WIKI_CATEGORIES>>;
+    category: z.ZodOptional<z.ZodEnum<{ [K in (typeof WIKI_CATEGORIES)[number]]: K; }>>;
     workingDirectory: z.ZodOptional<z.ZodString>;
 }> | ToolDefinition<{
     page: z.ZodString;

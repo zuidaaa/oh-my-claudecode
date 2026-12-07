@@ -1,18 +1,17 @@
 /**
  * OMC Tools Server - In-process MCP server for custom tools
  *
- * Exposes 18 custom tools (12 LSP, 2 AST, 1 python_repl, 3 skills) via the Claude Agent SDK's
- * createSdkMcpServer helper for local Node.js Agent SDK integrations. This is not a VS Code
- * extension host or CI runner by itself.
+ * Exposes 18 custom tools (12 LSP, 2 AST, 1 python_repl, 3 skills) as an in-process MCP
+ * server in the Claude Agent SDK's `{ type: "sdk", name, instance }` shape for local Node.js
+ * Agent SDK integrations. This is not a VS Code extension host or CI runner by itself.
  */
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 export { DISABLE_TOOLS_GROUP_MAP, parseDisabledGroups } from "./disable-tools.js";
-/**
- * In-process MCP server exposing all OMC custom tools
- *
- * Tools will be available as mcp__t__<tool_name>.
- * Tools in disabled groups (via OMC_DISABLE_TOOLS) are excluded at startup.
- */
-export declare const omcToolsServer: import("@anthropic-ai/claude-agent-sdk").McpSdkServerConfigWithInstance;
+export declare const omcToolsServer: {
+    type: "sdk";
+    name: string;
+    instance: McpServer;
+};
 /**
  * Tool names in MCP format for allowedTools configuration.
  * Only includes tools that are enabled (not disabled via OMC_DISABLE_TOOLS).
