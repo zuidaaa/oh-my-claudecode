@@ -32,7 +32,7 @@ const SECTION_NAMES: [string, ...string[]] = ['all', 'priority', 'working', 'man
 // ============================================================================
 
 export const notepadReadTool: ToolDefinition<{
-  section: z.ZodOptional<z.ZodEnum<typeof SECTION_NAMES>>;
+  section: z.ZodOptional<z.ZodEnum<{ [K in (typeof SECTION_NAMES)[number]]: K }>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
   name: 'notepad_read',

@@ -1,12 +1,13 @@
 /**
  * OMC Tools Server - In-process MCP server for custom tools
  *
- * Exposes 18 custom tools (12 LSP, 2 AST, 1 python_repl, 3 skills) via the Claude Agent SDK's
- * createSdkMcpServer helper for local Node.js Agent SDK integrations. This is not a VS Code
- * extension host or CI runner by itself.
+ * Exposes 18 custom tools (12 LSP, 2 AST, 1 python_repl, 3 skills) as an in-process MCP
+ * server in the Claude Agent SDK's `{ type: "sdk", name, instance }` shape for local Node.js
+ * Agent SDK integrations. This is not a VS Code extension host or CI runner by itself.
  */
 
-import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { ZodRawShape } from "zod";
 import { lspTools } from "../tools/lsp-tools.js";
 import { astTools } from "../tools/ast-tools.js";
 import { pythonReplTool } from "../tools/python-repl/index.js";
@@ -57,28 +58,37 @@ const allTools: ToolDef[] = [
 // Read OMC_DISABLE_TOOLS once at startup and filter tools accordingly
 const enabledTools: ToolDef[] = filterDisabledTools(allTools);
 
-// Convert to SDK tool format
-// The SDK's tool() expects a ZodRawShape directly (not wrapped in z.object())
-const sdkTools = enabledTools.map(t =>
-  tool(
-    t.name,
-    t.description,
-    t.schema as Parameters<typeof tool>[2],
-    async (args: unknown) => await t.handler(args)
-  )
-);
-
 /**
  * In-process MCP server exposing all OMC custom tools
  *
  * Tools will be available as mcp__t__<tool_name>.
  * Tools in disabled groups (via OMC_DISABLE_TOOLS) are excluded at startup.
+ *
+ * Built with this package's own `McpServer` instead of the Agent SDK's
+ * `createSdkMcpServer()` / `tool()`: the Agent SDK bundles a private zod copy,
+ * and converting this package's zod 4 schemas through it drops `.describe()`
+ * text and integer/bound constraints from the advertised input schemas. The
+ * returned object keeps the `McpSdkServerConfigWithInstance` shape the Agent
+ * SDK expects.
  */
-export const omcToolsServer = createSdkMcpServer({
+const omcMcpServer = new McpServer(
+  { name: "t", version: "1.0.0" },
+  { capabilities: { tools: enabledTools.length > 0 ? {} : undefined } }
+);
+for (const t of enabledTools) {
+  omcMcpServer.tool(
+    t.name,
+    t.description,
+    t.schema as ZodRawShape,
+    async (args: unknown) => await t.handler(args)
+  );
+}
+
+export const omcToolsServer = {
+  type: "sdk" as const,
   name: "t",
-  version: "1.0.0",
-  tools: sdkTools
-});
+  instance: omcMcpServer,
+};
 
 /**
  * Tool names in MCP format for allowedTools configuration.

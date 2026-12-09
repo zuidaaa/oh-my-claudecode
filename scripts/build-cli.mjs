@@ -31,6 +31,12 @@ const cliConfig = {
   define: {
     'import.meta.url': 'importMetaUrl',
   },
+  // zod 4 is ESM-only. In this CJS bundle esbuild lazily wraps zod's classic
+  // module, and the MCP SDK's `import * as z from 'zod/v4'` reaches it without
+  // running that init, so `z.custom()` at MCP SDK load time throws
+  // "Class is not a constructor". In zod 4 the root entry is the same API as
+  // `zod/v4`, so resolving both to one module keeps a single, initialised copy.
+  alias: { 'zod/v4': 'zod' },
   external: sharedExternal,
 };
 
