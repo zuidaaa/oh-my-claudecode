@@ -6,6 +6,7 @@
  */
 
 import { z } from 'zod';
+import type { ZodTupleEnum } from '../utils/zod-enum.js';
 import { ToolDefinition } from '../tools/types.js';
 import type { ArtifactDescriptor } from '../shared/artifact-descriptor.js';
 import {
@@ -83,8 +84,8 @@ function formatArtifactDescriptorLines(label: string, descriptor?: ArtifactDescr
 // ============================================================================
 
 export const interopSendTaskTool: ToolDefinition<{
-  target: z.ZodEnum<['omc', 'omx']>;
-  type: z.ZodEnum<['analyze', 'implement', 'review', 'test', 'custom']>;
+  target: ZodTupleEnum<['omc', 'omx']>;
+  type: ZodTupleEnum<['analyze', 'implement', 'review', 'test', 'custom']>;
   description: z.ZodString;
   context: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
   files: z.ZodOptional<z.ZodArray<z.ZodString>>;
@@ -141,8 +142,8 @@ export const interopSendTaskTool: ToolDefinition<{
 // ============================================================================
 
 export const interopReadResultsTool: ToolDefinition<{
-  source: z.ZodOptional<z.ZodEnum<['omc', 'omx']>>;
-  status: z.ZodOptional<z.ZodEnum<['pending', 'in_progress', 'completed', 'failed']>>;
+  source: z.ZodOptional<ZodTupleEnum<['omc', 'omx']>>;
+  status: z.ZodOptional<ZodTupleEnum<['pending', 'in_progress', 'completed', 'failed']>>;
   limit: z.ZodOptional<z.ZodNumber>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
@@ -230,7 +231,7 @@ export const interopReadResultsTool: ToolDefinition<{
 // ============================================================================
 
 export const interopSendMessageTool: ToolDefinition<{
-  target: z.ZodEnum<['omc', 'omx']>;
+  target: ZodTupleEnum<['omc', 'omx']>;
   content: z.ZodString;
   metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
@@ -279,7 +280,7 @@ export const interopSendMessageTool: ToolDefinition<{
 // ============================================================================
 
 export const interopReadMessagesTool: ToolDefinition<{
-  source: z.ZodOptional<z.ZodEnum<['omc', 'omx']>>;
+  source: z.ZodOptional<ZodTupleEnum<['omc', 'omx']>>;
   unreadOnly: z.ZodOptional<z.ZodBoolean>;
   limit: z.ZodOptional<z.ZodNumber>;
   markAsRead: z.ZodOptional<z.ZodBoolean>;
@@ -550,7 +551,7 @@ export const interopReadOmxMessagesTool: ToolDefinition<{
 
 export const interopReadOmxTasksTool: ToolDefinition<{
   teamName: z.ZodString;
-  status: z.ZodOptional<z.ZodEnum<['pending', 'blocked', 'in_progress', 'completed', 'failed']>>;
+  status: z.ZodOptional<ZodTupleEnum<['pending', 'blocked', 'in_progress', 'completed', 'failed']>>;
   limit: z.ZodOptional<z.ZodNumber>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {

@@ -6,6 +6,7 @@
  */
 
 import { z } from 'zod';
+import type { ZodTupleEnum } from '../utils/zod-enum.js';
 import {
   resolveWorkingDirectoryOrLinkedWorktree,
   ForeignWorkingDirectoryError,
@@ -70,9 +71,9 @@ export const wikiIngestTool: ToolDefinition<{
   title: z.ZodString;
   content: z.ZodString;
   tags: z.ZodArray<z.ZodString>;
-  category: z.ZodEnum<typeof WIKI_CATEGORIES>;
+  category: ZodTupleEnum<typeof WIKI_CATEGORIES>;
   sources: z.ZodOptional<z.ZodArray<z.ZodString>>;
-  confidence: z.ZodOptional<z.ZodEnum<['high', 'medium', 'low']>>;
+  confidence: z.ZodOptional<ZodTupleEnum<['high', 'medium', 'low']>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
   name: 'wiki_ingest',
@@ -134,7 +135,7 @@ export const wikiIngestTool: ToolDefinition<{
 export const wikiQueryTool: ToolDefinition<{
   query: z.ZodString;
   tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-  category: z.ZodOptional<z.ZodEnum<typeof WIKI_CATEGORIES>>;
+  category: z.ZodOptional<ZodTupleEnum<typeof WIKI_CATEGORIES>>;
   limit: z.ZodOptional<z.ZodNumber>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
@@ -271,7 +272,7 @@ export const wikiAddTool: ToolDefinition<{
   title: z.ZodString;
   content: z.ZodString;
   tags: z.ZodOptional<z.ZodArray<z.ZodString>>;
-  category: z.ZodOptional<z.ZodEnum<typeof WIKI_CATEGORIES>>;
+  category: z.ZodOptional<ZodTupleEnum<typeof WIKI_CATEGORIES>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
   name: 'wiki_add',

@@ -5,6 +5,7 @@
  */
 
 import { z } from 'zod';
+import type { ZodTupleEnum } from '../utils/zod-enum.js';
 import {
   getWorktreeProjectMemoryPath,
   ensureOmcDir,
@@ -26,7 +27,7 @@ import { ToolDefinition } from './types.js';
 // ============================================================================
 
 export const projectMemoryReadTool: ToolDefinition<{
-  section: z.ZodOptional<z.ZodEnum<['all', 'techStack', 'build', 'conventions', 'structure', 'notes', 'directives']>>;
+  section: z.ZodOptional<ZodTupleEnum<['all', 'techStack', 'build', 'conventions', 'structure', 'notes', 'directives']>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
   name: 'project_memory_read',
@@ -214,7 +215,7 @@ export const projectMemoryAddNoteTool: ToolDefinition<{
 export const projectMemoryAddDirectiveTool: ToolDefinition<{
   directive: z.ZodString;
   context: z.ZodOptional<z.ZodString>;
-  priority: z.ZodOptional<z.ZodEnum<['high', 'normal']>>;
+  priority: z.ZodOptional<ZodTupleEnum<['high', 'normal']>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
   name: 'project_memory_add_directive',

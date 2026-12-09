@@ -5,6 +5,7 @@
  * All paths are validated to stay within the worktree boundary.
  */
 import { z } from 'zod';
+import type { ZodTupleEnum } from '../utils/zod-enum.js';
 import { createHash } from 'crypto';
 import { closeSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, realpathSync, unlinkSync, writeFileSync, constants as fsConstants } from 'fs';
 import { homedir } from 'os';
@@ -1029,7 +1030,7 @@ function publicStateForMode(mode: StateToolMode, state: unknown): unknown {
 // ============================================================================
 
 export const stateReadTool: ToolDefinition<{
-  mode: z.ZodEnum<typeof STATE_TOOL_MODES>;
+  mode: ZodTupleEnum<typeof STATE_TOOL_MODES>;
   workingDirectory: z.ZodOptional<z.ZodString>;
   session_id: z.ZodOptional<z.ZodString>;
 }> = {
@@ -1196,7 +1197,7 @@ export const stateReadTool: ToolDefinition<{
 // ============================================================================
 
 export const stateWriteTool: ToolDefinition<{
-  mode: z.ZodEnum<typeof STATE_WRITE_MODES>;
+  mode: ZodTupleEnum<typeof STATE_WRITE_MODES>;
   active: z.ZodOptional<z.ZodBoolean>;
   iteration: z.ZodOptional<z.ZodNumber>;
   max_iterations: z.ZodOptional<z.ZodNumber>;
@@ -1522,7 +1523,7 @@ function recoverAutopilotEmergencyTransactions(root: string, sessionId?: string)
 }
 
 export const stateClearTool: ToolDefinition<{
-  mode: z.ZodEnum<typeof STATE_TOOL_MODES>;
+  mode: ZodTupleEnum<typeof STATE_TOOL_MODES>;
   workingDirectory: z.ZodOptional<z.ZodString>;
   session_id: z.ZodOptional<z.ZodString>;
 }> = {
@@ -2168,7 +2169,7 @@ export const stateListActiveTool: ToolDefinition<{
 // ============================================================================
 
 export const stateGetStatusTool: ToolDefinition<{
-  mode: z.ZodOptional<z.ZodEnum<typeof STATE_TOOL_MODES>>;
+  mode: z.ZodOptional<ZodTupleEnum<typeof STATE_TOOL_MODES>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
   session_id: z.ZodOptional<z.ZodString>;
 }> = {

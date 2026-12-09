@@ -5,15 +5,15 @@
   "provenance": {
     "base": "05c800f40d1ad53b42a78609d2667ef4f726808b",
     "planningHead": "0a91273e61dbbd47eb0af4c02844409251e08398",
-    "head": "aa7895323d91a9cc532be71709c66f05b831a9c2",
-    "sourceSha256": "95f0ac29f2fbc77ace92f2dbaee03160d64bdd809f941ebc7d989885d2f80a5a",
+    "head": "9e2dda5c5fd1b4eefa0c84b2eec04eec7ee268ef",
+    "sourceSha256": "6133ac05c7c366a1c36aa0acdaffe63de50d1914d79c2224c16aa611b0f80199",
     "generatedAt": null,
     "generator": "scripts/generate-inventory-graph.mjs"
   },
   "base": "05c800f40d1ad53b42a78609d2667ef4f726808b",
   "planningHead": "0a91273e61dbbd47eb0af4c02844409251e08398",
-  "head": "aa7895323d91a9cc532be71709c66f05b831a9c2",
-  "sourceSha256": "95f0ac29f2fbc77ace92f2dbaee03160d64bdd809f941ebc7d989885d2f80a5a",
+  "head": "9e2dda5c5fd1b4eefa0c84b2eec04eec7ee268ef",
+  "sourceSha256": "6133ac05c7c366a1c36aa0acdaffe63de50d1914d79c2224c16aa611b0f80199",
   "counts": {
     "public": {
       "skills": 48,
@@ -28,8 +28,8 @@
       "toolFiles": 65,
       "libFiles": 48,
       "templateHooks": 24,
-      "srcFiles": 1483,
-      "total": 1507
+      "srcFiles": 1484,
+      "total": 1508
     },
     "generated": {
       "distFiles": 5729,
@@ -46136,6 +46136,11 @@
         "path": "src/utils/user-skill-compat.ts"
       },
       {
+        "id": "src/utils/zod-enum.ts",
+        "kind": "src",
+        "path": "src/utils/zod-enum.ts"
+      },
+      {
         "id": "src/workflow/__tests__/alias-resolver.test.ts",
         "kind": "src",
         "path": "src/workflow/__tests__/alias-resolver.test.ts"
@@ -74448,6 +74453,11 @@
         "kind": "imports"
       },
       {
+        "from": "src/interop/mcp-bridge.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
+      },
+      {
         "from": "src/interop/omx-team-state.ts",
         "to": "external:crypto",
         "kind": "imports"
@@ -85998,6 +86008,11 @@
         "kind": "imports"
       },
       {
+        "from": "src/tools/ast-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
+      },
+      {
         "from": "src/tools/deepinit-manifest.ts",
         "to": "external:node:fs",
         "kind": "imports"
@@ -86291,6 +86306,11 @@
         "from": "src/tools/lsp-tools.ts",
         "to": "src/tools/types.ts",
         "kind": "imports"
+      },
+      {
+        "from": "src/tools/lsp-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
       },
       {
         "from": "src/tools/lsp/__tests__/client-devcontainer.test.ts",
@@ -86673,6 +86693,11 @@
         "kind": "imports"
       },
       {
+        "from": "src/tools/memory-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
+      },
+      {
         "from": "src/tools/notepad-tools.ts",
         "to": "external:zod",
         "kind": "imports"
@@ -86691,6 +86716,11 @@
         "from": "src/tools/notepad-tools.ts",
         "to": "src/tools/types.ts",
         "kind": "imports"
+      },
+      {
+        "from": "src/tools/notepad-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
       },
       {
         "from": "src/tools/python-repl/__tests__/bridge-manager-cleanup.test.ts",
@@ -87268,6 +87298,11 @@
         "kind": "imports"
       },
       {
+        "from": "src/tools/state-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
+      },
+      {
         "from": "src/tools/trace-tools.ts",
         "to": "external:fs",
         "kind": "imports"
@@ -87306,6 +87341,11 @@
         "from": "src/tools/trace-tools.ts",
         "to": "src/tools/types.ts",
         "kind": "imports"
+      },
+      {
+        "from": "src/tools/trace-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
       },
       {
         "from": "src/tools/types.ts",
@@ -87366,6 +87406,11 @@
         "from": "src/tools/wiki-tools.ts",
         "to": "src/tools/types.ts",
         "kind": "imports"
+      },
+      {
+        "from": "src/tools/wiki-tools.ts",
+        "to": "src/utils/zod-enum.ts",
+        "kind": "type-imports"
       },
       {
         "from": "src/ultragoal/__tests__/artifacts.multirepo.test.ts",
@@ -87801,6 +87846,11 @@
         "from": "src/utils/user-skill-compat.ts",
         "to": "src/utils/config-dir.ts",
         "kind": "imports"
+      },
+      {
+        "from": "src/utils/zod-enum.ts",
+        "to": "external:zod",
+        "kind": "type-imports"
       },
       {
         "from": "src/workflow/__tests__/alias-resolver.test.ts",
@@ -89719,12 +89769,12 @@
       }
     ],
     "stats": {
-      "nodeCount": 7880,
-      "edgeCount": 8618,
+      "nodeCount": 7881,
+      "edgeCount": 8627,
       "importEdgeCount": 7179,
       "registerEdgeCount": 69
     }
   },
-  "inventorySha256": "488f7c7e5157d3140da616f61731c5cbacbb8f2588680330adf1eabcfe21d408",
-  "manifestSha256": "8ab246716ab4f0179a682c1d3bbc420d05119f8d1ffd59729a9b1829f6621c52"
+  "inventorySha256": "dcf2d57c6960b4bf8f3bf22596a4db78b91e676b5ba074309d9e6c9354e94357",
+  "manifestSha256": "5e73b1586c43c247dbe027520cd9d1f46e583ffd859713923596e9079542151d"
 }

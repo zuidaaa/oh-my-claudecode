@@ -6,6 +6,7 @@
  */
 
 import { z } from 'zod';
+import type { ZodTupleEnum } from '../utils/zod-enum.js';
 import {
   getWorktreeNotepadPath,
   ensureOmcDir,
@@ -32,7 +33,7 @@ const SECTION_NAMES: [string, ...string[]] = ['all', 'priority', 'working', 'man
 // ============================================================================
 
 export const notepadReadTool: ToolDefinition<{
-  section: z.ZodOptional<z.ZodEnum<typeof SECTION_NAMES>>;
+  section: z.ZodOptional<ZodTupleEnum<typeof SECTION_NAMES>>;
   workingDirectory: z.ZodOptional<z.ZodString>;
 }> = {
   name: 'notepad_read',
